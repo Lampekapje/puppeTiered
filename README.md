@@ -178,3 +178,10 @@ Puppetiered is distributed as a **40-day shareware evaluation copy**. After 40 d
 
 **Copyright © 2026 Ivar Limpens Richaards (ILR / Lampekapje). All rights reserved.**  
 Poking under the hood for your own amusement is fair game; redistributing or modifying the binary for others is prohibited (and since there are zero ways to ask for permission, the answer is already no).
+
+<details>
+<summary>License fine print</summary>
+
+Puppetiered is proprietary **freeware** — free for personal and internal business use. You own and may freely share any `.toml` views you author, but selling, reselling, renting, sublicensing, bundling, repackaging, or redistributing the Puppetiered binary or DMG without written permission is prohibited. Provided strictly **AS-IS** without warranty or liability; see [`LICENSE`](LICENSE) for full terms.
+
+</details>

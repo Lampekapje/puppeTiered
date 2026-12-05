@@ -1,0 +1,29 @@
+Puppetiered Freeware License
+
+Copyright (c) 2026 Ivar Limpens Richaards (ILR / Lampekapje). All rights reserved.
+
+1. Permitted Use (Freeware)
+You may download, install, and run unmodified copies of Puppetiered free of
+charge for personal, educational, or internal business use.
+
+2. User Views (.toml)
+You retain full ownership of any `.toml` view definitions you write, edit, or
+publish. Sharing your own `.toml` view files freely or commercially does not
+grant any rights to redistribute Puppetiered itself.
+
+3. Restrictions
+Without prior written permission from the copyright holder, you may not:
+- Sell, resell, rent, lease, sublicense, or charge a fee for Puppetiered or
+  access to it;
+- Redistribute, mirror, bundle, repackage, or include Puppetiered (binary,
+  app bundle, or DMG) inside any commercial or third-party product, installer,
+  or distribution channel;
+- Modify, reverse-engineer, decompile, or create derivative works of the
+  Puppetiered binary for redistribution.
+
+4. Disclaimer of Warranty & Limitation of Liability
+THIS SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE, AND NON-INFRINGEMENT. IN NO EVENT SHALL THE
+AUTHOR OR COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER
+LIABILITY ARISING FROM OR IN CONNECTION WITH THE SOFTWARE OR ITS USE.

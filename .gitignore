@@ -4,6 +4,7 @@
 # Allow only these top-level files (and .gitignore itself)
 !.gitignore
 !README.md
+!LICENSE
 !Puppetiered.dmg
 !MEMORY_BENCHMARK_*.md
 
