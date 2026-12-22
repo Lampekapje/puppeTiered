@@ -3,12 +3,12 @@ name: puppetiered-view-authoring
 description: Write, edit, or validate a Puppetiered view file (.toml manifest in ~/Library/Application Support/Puppetiered/Views/ describing a sidebar view of services, multi-state toggles, actions, info monitors, or config files). Use whenever asked to create or update a Puppetiered view, convert terminal commands or scripts into a view, or debug/validate a view .toml file.
 ---
 
-# Writing a Puppetiered View (v0.10.0+)
+# Writing a Puppetiered View (v0.10.2+)
 
 A **View** is a single `<id>.toml` file in `~/Library/Application Support/Puppetiered/Views/`.
 Puppetiered watches that directory via FSEvents and hot-reloads on both atomic saves and in-place edits — no app restart or rebuild is needed. View manifests are parsed in-process by Puppetiered's own hardened, zero-leak native TOML parser (`ILRTOML`), which enforces strict syntax bounds and reads **only** the exact whitelisted schema keys defined below (nothing else exists inside the parser). If a file has a syntax or schema error, Puppetiered surfaces a load-issue card in **Overview** and **Settings** with direct click-through to **Open in Builder**, **Edit .toml**, or **Reveal in Finder** (plus manual **Reload Views** buttons in the sidebar and Settings).
 
-This skill is **self-contained**: the complete v0.10.0 schema, capability matrix, and runtime guardrails are below. An exhaustive field-by-field reference is also bundled in `references/schema-reference.md` next to this file.
+This skill is **self-contained**: the complete v0.10.2 schema, capability matrix, and runtime guardrails are below. An exhaustive field-by-field reference is also bundled in `references/schema-reference.md` next to this file.
 
 ---
 
@@ -191,7 +191,9 @@ set_cmd = "networksetup -setv6LinkLocal Wi-Fi"
      - `lsof`: Always pass `-n -P` so DNS and port-name resolution don't stall the 2s poll timeout.
      - `top`: Always pass `-l 1` (or `-l 2 -n 10`).
 
-3. **Native OS Tools First (Zero Unnecessary Dependencies)**
+3. **Native In-Process Telemetry & OS Tools First (Zero Unnecessary Subshells)**
+   - **Prefer `show_gpu = true` (`IOKit` `IOAccelerator`) over shelling out to `ioreg`:** Never poll `ioreg -r -d 1 -c IOAccelerator` every 2 seconds inside a `dashboard` `info` item when `show_gpu = true` already pins live GPU% and VRAM in-process with zero subprocesses. If a user wants detailed one-shot context counts from `ioreg`, put it in an on-demand `kind = "action"`.
+   - **Prefer `pgrep -x <name>` (`libproc`) over `pgrep -f` or `ps | awk`:** Puppetiered resolves `pgrep -x` in-process via Darwin `sysctl(KERN_PROC_ALL)` + `proc_pidpath` with zero subprocess spawning whenever the binary name is unique.
    - **Always prefer built-in macOS / Unix / POSIX CLI tools** (`pgrep -x`, `ps`, `awk`, `sed`, `grep`, `stat`, `sysctl`, `networksetup`, `scutil`, `lsof`, `nc`, `netstat`, `tmutil`, `diskutil`, `osascript`) for service, file, network, and process monitoring.
    - Do **not** invoke `python3`, `node`, `jq`, or other external runtimes for tasks that native Unix pipelines (`ps -raxo ... | awk '...'`) solve natively — spawning an interpreter every 2 seconds wastes significant CPU and adds external runtime dependencies.
    - Only use `python3` or third-party CLI tools when there is genuinely no built-in OS tool for the job (e.g. querying a specific database table or parsing complex nested JSON where `plutil`/`awk` cannot), or when the user explicitly asks to use that tool.

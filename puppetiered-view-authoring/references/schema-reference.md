@@ -1,6 +1,6 @@
-# Puppetiered — Full `.toml` Schema Reference (v0.10.0)
+# Puppetiered — Full `.toml` Schema Reference (v0.10.2)
 
-This is the complete field reference for Puppetiered `.toml` view manifests (`~/Library/Application Support/Puppetiered/Views/<id>.toml`), covering every top-level key, item kind, parameter table, multi-state toggle table, and validation rule supported in v0.10.0.
+This is the complete field reference for Puppetiered `.toml` view manifests (`~/Library/Application Support/Puppetiered/Views/<id>.toml`), covering every top-level key, item kind, parameter table, multi-state toggle table, and validation rule supported in v0.10.2.
 
 > **Hardened Parser Guarantee:** View files are parsed by Puppetiered's built-in, zero-dependency, zero-leak C99 parser (`ILRTOML`). It enforces strict bounds (no embedded NUL bytes, capped key/array nesting depth, 16 MB input ceiling, zero side effects) and extracts **only** the exact whitelisted schema keys documented below — any unknown key is ignored and nothing else exists inside the parser.
 
@@ -13,7 +13,7 @@ This is the complete field reference for Puppetiered `.toml` view manifests (`~/
 | `icon` | string | no | `"folder"` | any string is accepted; the 9 built-in icon names below render dedicated icons, while any other string renders a generic grid glyph |
 | `group` | string | no | `"modules"` | freeform sidebar section heading (`"apps"`, `"network"`, `"system"`, `"dev"`, etc.). Special value: `"examples"` is excluded from the main sidebar, Overview, and Settings and shown only on the dedicated Examples screen. |
 | `style` | string | no | `"dashboard"` | must be `"dashboard"`, `"browser"`, or `"notebook"`; anything else falls back to `"dashboard"` and reports a load issue naming the bad value |
-| `show_gpu` | bool | no | `false` | `dashboard` views only — pins a live in-process `IOKit` (`IOAccelerator`) device GPU% & VRAM pill in the view Overview/header card alongside CPU/RAM (and adds a compact GPU chip on main Overview); non-boolean values fail decode with `invalidFieldType("show_gpu")` |
+| `show_gpu` | bool | no | `false` | `dashboard` views only — pins a live in-process `IOKit` (`IOAccelerator`) device GPU% & VRAM pill in the view Overview/header card alongside CPU/RAM (and adds a compact GPU chip on main Overview). Prefer this over polling `ioreg` in a `dashboard` `info` command (use `kind = "action"` for one-shot context dumps); non-boolean values fail decode with `invalidFieldType("show_gpu")` |
 | `[[item]]` | array of tables | yes (can be empty) | — | zero or more items (see below) |
 | `[defaults]` | table of string→string | no | `{}` | pre-fills an `action` param's starting value by *name* — e.g. set `service = "Wi-Fi"` once here instead of repeating `default = "Wi-Fi"` in every action that has a `service` param. An action's own per-param `default` still wins if a param name here doesn't match anything that action declares. |
 

@@ -2,7 +2,7 @@
 
 Exposure framework for everything local to macOS.
 
-**Version `0.10.1` (Build `12`)** • **macOS 14.0+ Universal (`arm64` + `x86_64`)**  
+**Version `0.10.2` (Build `13`)** • **macOS 14.0+ Universal (`arm64` + `x86_64`)**  
 **Created by Ivar Limpens Richaards (ILR / Lampekapje)** • **Bundle ID:** `com.ilr.puppetiered`
 
 A native macOS control deck for watching and controlling the things you run on your own machine — services, processes, system settings, containers, VMs, diagnostics, and config files — grouped into modular **views** declared in a lightweight `.toml` DSL or built with the built-in visual Builder.
@@ -46,7 +46,7 @@ Puppetiered turns that notebook into a **declarative `.toml` DSL for live macOS 
 | **Notebook** | Your permanently accessible **Engineer's Little Black Book** in the sidebar footer. Includes a one-click starter template, multi-notebook or `"All Notebooks"` filtering, SQLite FTS5 + literal command/tag/notes search, freeform drag-and-drop groups (`section`) and entry reordering, clickable tags, `Quick Add` capture, interactive parameter workbench (auto-assembled on change or triggered manually via **Assemble Command**, configurable in **Settings → Notebook**), non-executing `zsh -n` syntax & binary validation, and smart pipeline/`sudo`-aware `man` page lookups. |
 | **Starter Views** | One-click ready-made views for Docker, VirtualBox, and Python environments. |
 | **Builder** | Visual editor for creating, modifying, or repairing any view (`dashboard`, `browser`, or `notebook` — including `notes`, `tags`, `source`, and `copy_only` action metadata, malformed or incomplete `.toml` files that failed to load, inline field validation highlights, and raw TOML fallback) without hand-writing TOML, complete with crash-safe draft autosave, a top **All Views** back button (`⌘[` / `Esc`), **Open View**, and `⌘S` / `⌃S` save shortcuts. |
-| **Settings** | Drag-and-drop views within or across sidebar groups (cross-group moves surgically update `group` in `.toml` with Undo), hide/archive/delete views, configure **Notebook** command auto-assembly, toggle per-view SQLite history recording, manage archiving & calendar by-date pruning, copy CLI hooks, configure poll intervals, and switch between **System** and **Phosphor** (retro green-on-black CRT) themes. |
+| **Settings** | Collapsible cards with persistent open/closed state, live summary chips, and Expand All / Collapse All. Drag-and-drop views within or across sidebar groups (cross-group moves surgically update `group` in `.toml` with Undo), hide/archive/delete views, configure **Notebook** command auto-assembly, toggle per-view SQLite history recording, set bounded/unbounded RAM cache, max DB size cap, low-disk guardrails, optional `info` snapshot throttling or retroactive stripping, calendar by-date pruning, CLI hooks, poll intervals, and switch between **System** and **Phosphor** (retro green-on-black CRT) themes. |
 
 **Keyboard Navigation & Shortcuts:** `⌘1–⌘5` jump between Overview, Notebook, Builder, Starter Views, and Examples (`⌘,` Settings, `⌘R` Reload Views); `⌘K` / `⇧⌘K` focus search; `↑`/`↓` + `Return` browse and open rows; `Esc` clears filters, closes sheets, or exits the Builder editor (`⌘[`); and `⌘S` / `⌃S` save in Builder, Notebook Quick Add, inline Workbench edits, and Config File editors.
 
@@ -144,7 +144,7 @@ Every view can opt in (either from **Settings → View List** or from the `.sqli
 
 - **One `.sqlite` per view:** `~/Library/Application Support/Puppetiered/History/<view-id>.sqlite` (backed directly by macOS system `libsqlite3` in WAL mode — zero external connectors or heavy UI viewers bundled in the app).
 - **Flat `history` & `state_changes` SQL views:** Open any `.sqlite` file in `sqlite3`, TablePlus, DB Browser, DuckDB, Python, or your own message broker and `SELECT * FROM history` or `SELECT * FROM state_changes` without manual joins.
-- **No automatic caps:** Unrecorded views keep full `pauseWhenHidden` zero-footprint behavior; recorded views continue background logging on a separate `10s–300s` cadence (`30s` default) while hidden. **Settings → History & Archiving** includes calendar by-date pruning (`DatePicker` + `7d`/`30d`/`90d`/`1y` jumps), **Archive & Start New** WAL rotation into `History/Archive/`, and Trash-safe clearing.
+- **Optional guardrails & full user control:** Unrecorded views keep full `pauseWhenHidden` zero-footprint behavior; recorded views continue background logging on a separate `10s–300s` cadence (`30s` default) while hidden. **Settings → History & Archiving** defaults to a bounded `textCache` (`2,048` entries, switchable to unbounded for raw speed) with no forced disk caps, and gives you optional **Max size per DB** circular FIFO caps (`25 MB–1 GB` or custom MB, using `PRAGMA auto_vacuum = INCREMENTAL` on new DBs), **Low-disk thresholds** (`1–20 GB` or custom GB with `+500 MB` recovery hysteresis and Warn Only / Suspend / Stop / Circular actions — never running full `VACUUM` when free space is tight), optional **`info` snapshot capture modes** (Full default, Throttled, Heartbeat Only, or Skip — global or per view), retroactive **Strip info…**, calendar by-date pruning (`DatePicker` + `7d`/`30d`/`90d`/`1y` jumps), **Archive & Start New** WAL rotation into `History/Archive/`, and Trash-safe clearing.
 - **Built-in CLI Hooks:**
   ```sh
   # Invoke directly from the app bundle (or symlink `puppetiered-history` from bin/):
@@ -182,6 +182,6 @@ Poking under the hood for your own amusement is fair game; redistributing or mod
 <details>
 <summary>License fine print</summary>
 
-Puppetiered is proprietary **freeware** — free for personal and internal business use. You own and may freely share any `.toml` views you author, but selling, reselling, renting, sublicensing, bundling, repackaging, or redistributing the Puppetiered binary or DMG without written permission is prohibited. Provided strictly **AS-IS** without warranty or liability; see [`LICENSE`](LICENSE) for full terms.
+Puppetiered is proprietary **freeware** — free for personal and internal business use. You own and may freely share any `.toml` views you author, but selling, reselling, renting, sublicensing, bundling, repackaging, or redistributing the Puppetiered binary or DMG without written permission is prohibited. Views execute shell commands as your macOS user (only run views you trust — and don't drink and shell). Provided strictly **AS-IS** without warranty or liability; see [`LICENSE`](LICENSE) for full terms.
 
 </details>
