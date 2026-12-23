@@ -1,26 +1,24 @@
 # puppeTiered
 
-Exposure framework for everything local to macOS.
-
 **Version `0.10.2` (Build `13`)** • **macOS 14.0+ Universal (`arm64` + `x86_64`)**  
 **Created by Ivar Limpens Richaards (ILR / Lampekapje)** • **Bundle ID:** `com.ilr.puppetiered`
 
-A native macOS control deck for watching and controlling the things you run on your own machine — services, processes, system settings, containers, VMs, diagnostics, and config files — grouped into modular **views** declared in a lightweight `.toml` DSL or built with the built-in visual Builder.
+Puppetiered lets you build a unified operational view of whatever combination of services, processes, configurations and commands your workflow depends on, without having to integrate those underlying systems.
 
-### The "Dark Magic" Notebook Problem
+Most real workflows are scattered across a dozen unrelated places: a service running in the background, a setting buried seven clicks deep in System Settings, a config file you only touch twice a year, a quick status check, and a handful of terminal commands you can never quite remember. Usually, getting them onto one screen means writing a custom dashboard, gluing tools together, or keeping six terminal tabs open. Puppetiered skips the glue work — if you can run it, check it, or toggle it on your Mac, it can sit side by side in the same window.
 
-We all had that battered physical notebook (or sprawling `.txt` file) stuffed with obscure, dark-magic terminal incantations we used once 15 years and 25 clients ago — across half a dozen OSes and network gear (*shudder*) — don't pretend you didn't. Add to that everything modern macOS hides seven clicks deep in System Settings or behind a four-line shell pipeline just to check an IP, flush a cache, or flip a system toggle.
+You don't have to write code or set up a server to build a screen. Start with a ready-made Starter View, assemble controls visually with the built-in **Builder**, or drop in a small plain-text view file (`.toml`) when you want to tweak or share a setup directly.
 
-Puppetiered turns that notebook into a **declarative `.toml` DSL for live macOS UIs**. Instead of hardcoding a single-purpose dashboard, each view file is a self-contained manifest where you can mix and match **any combination** of live process/service switches, 2-state or multi-state toggles, parameterized one-shot actions, live diagnostic readouts, and validated config-file editors inside a single screen — organized into custom named sections that update automatically with zero boilerplate code.
+And for that battered notebook or sprawling `.txt` file full of obscure one-liners you used once 15 years and 25 clients ago (we all had one — don't pretend you didn't), Puppetiered includes a dedicated **Notebook** right inside the app. Turn forgotten incantations into a searchable, ready-to-fill reference book where you can preview, double-check, copy, or run them whenever they finally come back around.
 
 ---
 
 ## Why It Exists & Key Guarantees
 
-- **Zero External Runtime or Third-Party Dependencies:** Puppetiered is a standalone native Swift/AppKit/SwiftUI universal binary (`arm64` + `x86_64`). It requires no Python, no Node, no Homebrew, and no background helper daemons, and uses its own hardened, [zero-leak](MEMORY_BENCHMARK_v0.9.6.md) native TOML parser that only accepts the exact syntax and schema fields Puppetiered works with — nothing else even exists inside the parser.
-- **Zero Telemetry or Online Shenanigans:** No analytics, no crash reporters, no update pings, no accounts. The app makes zero network requests of its own; it only ever runs the local commands declared in your views.
-- **Native OS Speed:** Process checks (`pgrep -x`) run in-process via Darwin `sysctl(KERN_PROC_ALL)` + `libproc` with zero subprocess spawning, device GPU utilization / VRAM and per-PID GPU time are read in-process via unprivileged `IOKit` (`IOAccelerator`), process exits are tracked immediately via kernel `kqueue` (`EVFILT_PROC` / `NOTE_EXIT`), and off-screen views automatically relax or pause polling when the window is hidden.
-- **Bring Your Own Commands (or Language):** Built-in and starter views use native macOS/POSIX tools (`ps`, `awk`, `sed`, `grep`, `networksetup`, `lsof`, `launchctl`), while your own custom `.toml` views are free to call shell pipelines, Python scripts, database CLIs, or anything else on your machine.
+- **Standalone and lightweight:** One native macOS app (`arm64` + `x86_64`) with zero external runtimes or third-party dependencies — no Python, Node, Homebrew, or background daemons to install or maintain. View files are read by Puppetiered's own hardened, [zero-leak](MEMORY_BENCHMARK_v0.9.6.md) TOML parser that only accepts the exact settings Puppetiered uses.
+- **Private by default:** No accounts, no analytics, no crash reporters, no update pings. Puppetiered makes zero network requests of its own; it only ever runs the local commands you put in your views.
+- **Works with what you already have:** Keep your existing shell commands, scripts, CLI tools, or favorite languages as-is. Built-in and starter views stick to standard macOS tools, while your own views can call whatever is already on your machine.
+- **Fast and polite when idle:** Reads live status through built-in macOS interfaces where possible (in-process `libproc`, `IOKit` GPU/VRAM, and kernel exit notifications) and automatically slows down or pauses checks when the window isn't on screen.
 
 ---
 
